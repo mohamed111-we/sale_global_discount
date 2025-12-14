@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data>
+        <record id="sale_order_form_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='sale_total']/field[@name='tax_totals']" position="before">
+                    <button
+                            name="action_open_global_discount_wizard"
+                            type="object"
+                            string="Apply Discount"
+                            class="btn btn-secondary mb-2"
+                            icon="fa-percent"
+                            invisible="state not in ('draft', 'sent')"
+                    />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

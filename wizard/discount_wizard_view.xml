@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_sale_order_discount_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.discount.wizard.form</field>
+        <field name="model">sale.order.discount.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Apply Global Discount" class="class_wizard_css">
+                <group>
+                    <field name="order_id"/>
+                    <field name="discount_percent"/>
+                </group>
+
+                <footer>
+                    <button
+                        string="Apply"
+                        name="action_apply_discount"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button
+                        string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
